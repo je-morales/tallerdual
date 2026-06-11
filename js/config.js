@@ -7,6 +7,6 @@
    ========================================================= */
 
 window.TD_CONFIG = {
-  SUPABASE_URL: 'https://TU-PROYECTO.supabase.co',
-  SUPABASE_ANON_KEY: 'TU_ANON_KEY',
+  SUPABASE_URL: 'https://kiiibcuphrjuiqppzfmb.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_-EYrr-bWxONbxLagKnbkGA_zoQVaS_n',
 };
