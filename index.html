@@ -92,23 +92,8 @@
     <span class="eyebrow">Galería</span>
     <h2><span class="voz-ella">Piezas</span> <span class="voz-el">recientes</span></h2>
   </div>
-  <div class="gal-grid">
-    <article class="pieza reveal">
-      <figure><img src="assets/img/mesa.jpg" alt="Mesa de comedor de madera maciza con camino de mesa azul" loading="lazy"></figure>
-      <div class="pieza-meta"><h3>Mesa de comedor</h3><span class="num">Pieza · 01</span></div>
-      <p class="pieza-desc">Madera maciza · sobre amplio · cantos suavizados</p>
-    </article>
-    <article class="pieza reveal d1">
-      <figure><img src="assets/img/sillon.jpg" alt="Sillón de madera con cojines en tela azul marino" loading="lazy"></figure>
-      <div class="pieza-meta"><h3>Sillón Dual</h3><span class="num">Pieza · 02</span></div>
-      <p class="pieza-desc">Estructura de madera · tapiz azul marino · perfil midcentury</p>
-    </article>
-    <article class="pieza reveal">
-      <figure><img src="assets/img/sofa.jpg" alt="Sofá de tres plazas en madera y tapiz azul" loading="lazy"></figure>
-      <div class="pieza-meta"><h3>Sofá tres plazas</h3><span class="num">Pieza · 03</span></div>
-      <p class="pieza-desc">Madera maciza · cojines en tela azul · brazos esculpidos</p>
-    </article>
-  </div>
+  <div class="gal-filtros" id="gal-filtros" hidden></div>
+  <div class="gal-grid" id="gal-grid" aria-live="polite"></div>
 </section>
 
 <section class="section proceso" id="proceso">
@@ -145,6 +130,13 @@
   </div>
 </section>
 
+<div class="modal" id="pieza-modal" role="dialog" aria-modal="true" aria-label="Detalle de la pieza">
+  <div class="modal-panel">
+    <button class="modal-cerrar" aria-label="Cerrar detalle">×</button>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
 <footer>
   <div class="foot-inner">
     <img src="assets/logo/logotipo.svg" alt="Taller Dual — Diseño y Carpintería">
@@ -156,6 +148,9 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="js/config.js"></script>
 <script src="js/main.js" defer></script>
+<script src="js/galeria.js" type="module"></script>
 </body>
 </html>

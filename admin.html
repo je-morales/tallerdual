@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Taller Dual</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Cormorant+Garamond:ital,wght@1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="adm-top">
+  <div class="adm-brand">
+    <img src="assets/logo/monograma.svg" alt="Taller Dual">
+    <span>Taller Dual <em>· admin</em></span>
+  </div>
+  <div class="adm-top-actions">
+    <a href="index.html" target="_blank" rel="noopener">Ver sitio ↗</a>
+    <button id="btn-salir" hidden>Cerrar sesión</button>
+  </div>
+</header>
+
+<!-- ===== Login ===== -->
+<main class="adm-login" id="vista-login">
+  <form id="form-login" class="login-card">
+    <span class="eyebrow">Acceso al taller</span>
+    <h1>Iniciar <em>sesión</em></h1>
+    <label>Correo
+      <input type="email" name="email" autocomplete="username" required>
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="btn-solid">Entrar</button>
+    <p class="login-error" id="login-error" role="alert" hidden></p>
+    <p class="login-nota">Los usuarios se crean en Supabase: Authentication → Users → Add user.</p>
+  </form>
+</main>
+
+<!-- ===== Panel ===== -->
+<main class="adm-panel" id="vista-panel" hidden>
+  <div class="adm-cols">
+
+    <section class="adm-lista">
+      <div class="adm-lista-head">
+        <h2>Piezas <span id="contador"></span></h2>
+        <button id="btn-nueva" class="btn-solid">+ Nueva pieza</button>
+      </div>
+      <ul id="lista-piezas"></ul>
+    </section>
+
+    <section class="adm-form-wrap" id="form-wrap" hidden>
+      <h2 id="form-titulo">Nueva pieza</h2>
+      <form id="form-pieza">
+        <input type="hidden" name="id">
+
+        <label>Nombre *
+          <input type="text" name="nombre" required placeholder="Sillón Dual">
+        </label>
+
+        <div class="fila-2">
+          <label>Tipo *
+            <input type="text" name="tipo" required list="tipos" placeholder="sillón">
+            <datalist id="tipos">
+              <option value="mesa"><option value="silla"><option value="sillón">
+              <option value="sofá"><option value="banco"><option value="buró">
+              <option value="librero"><option value="cabecera">
+            </datalist>
+          </label>
+          <label>Madera
+            <input type="text" name="madera" placeholder="rosa morada">
+          </label>
+        </div>
+
+        <div class="fila-2">
+          <label>Plazas
+            <input type="number" name="plazas" min="1" max="12" placeholder="3">
+          </label>
+          <label>Tapiz
+            <input type="text" name="tapiz" placeholder="azul marino">
+          </label>
+        </div>
+
+        <label>Dimensiones
+          <input type="text" name="dimensiones" placeholder="180 × 90 × 75 cm">
+        </label>
+
+        <label>Descripción
+          <textarea name="descripcion" rows="3" placeholder="Sobre amplio para seis comensales…"></textarea>
+        </label>
+
+        <label>Fotografía
+          <input type="file" name="imagen" accept="image/*">
+          <span class="hint" id="img-actual"></span>
+        </label>
+
+        <div class="fila-2">
+          <label>Orden
+            <input type="number" name="orden" value="0" min="0">
+          </label>
+          <label class="check">
+            <input type="checkbox" name="publicado" checked> Publicada en el sitio
+          </label>
+        </div>
+
+        <div class="form-acciones">
+          <button type="submit" class="btn-solid" id="btn-guardar">Guardar pieza</button>
+          <button type="button" id="btn-cancelar">Cancelar</button>
+          <button type="button" id="btn-eliminar" class="btn-peligro" hidden>Eliminar</button>
+        </div>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<p class="adm-sin-config" id="sin-config" hidden>
+  Supabase no está configurado. Edita <code>js/config.js</code> con la URL y la anon key de tu proyecto.
+</p>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js" type="module"></script>
+</body>
+</html>
