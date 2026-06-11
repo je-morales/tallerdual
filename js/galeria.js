@@ -32,9 +32,21 @@ let filtroActivo = 'todas';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const specLinea = (p) =>
-  [p.madera, p.tipo, p.plazas ? `${p.plazas} plaza${p.plazas > 1 ? 's' : ''}` : null, p.tapiz ? `tapiz ${p.tapiz}` : null]
-    .filter(Boolean).join(' · ');
+/* devuelve null si el campo está vacío o solo tiene espacios */
+const val = (v) => {
+  if (v === null || v === undefined) return null;
+  const s = String(v).trim();
+  return s === '' ? null : s;
+};
+
+/* línea de specs de la tarjeta: imprime todo campo con valor, omite vacíos */
+const specLinea = (p) => [
+  val(p.tipo),
+  val(p.madera),
+  p.plazas ? `${p.plazas} plaza${p.plazas > 1 ? 's' : ''}` : null,
+  val(p.tapiz) ? `tapiz ${val(p.tapiz)}` : null,
+  val(p.dimensiones),
+].filter(Boolean).join(' · ');
 
 const capital = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 
@@ -104,19 +116,19 @@ function abrirModal(id) {
   if (!p || !modal) return;
 
   const filas = [
-    ['Tipo', capital(p.tipo)],
-    ['Madera', p.madera],
-    ['Plazas', p.plazas],
-    ['Tapiz', p.tapiz],
-    ['Dimensiones', p.dimensiones],
-  ].filter(([, v]) => v != null && v !== '');
+    ['Tipo', capital(val(p.tipo))],
+    ['Madera', val(p.madera)],
+    ['Plazas', p.plazas || null],
+    ['Tapiz', val(p.tapiz)],
+    ['Dimensiones', val(p.dimensiones)],
+  ].filter(([, v]) => v != null);
 
   modal.querySelector('.modal-body').innerHTML = `
     <figure class="modal-img"><img src="${esc(p.imagen_url)}" alt="${esc(p.nombre)}"></figure>
     <div class="modal-info">
       <span class="eyebrow">Pieza</span>
       <h3>${esc(p.nombre)}</h3>
-      ${p.descripcion ? `<p class="modal-desc">${esc(p.descripcion)}</p>` : ''}
+      ${val(p.descripcion) ? `<p class="modal-desc">${esc(p.descripcion)}</p>` : ''}
       <dl class="modal-specs">
         ${filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
       </dl>
